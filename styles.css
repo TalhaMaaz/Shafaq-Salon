@@ -1,0 +1,616 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8D08A;
+  --gold-pale: #F5EDD0;
+  --black: #080808;
+  --dark: #111010;
+  --charcoal: #1C1A18;
+  --cream: #FAF5EC;
+  --text-muted: #C2B49A;
+  --border-gold: rgba(201,168,76,0.35);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+/* ─── GEOMETRIC DECO BACKGROUND ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(201,168,76,0.03) 0px, rgba(201,168,76,0.03) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(-45deg, rgba(201,168,76,0.03) 0px, rgba(201,168,76,0.03) 1px, transparent 1px, transparent 40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.4rem 4rem;
+  border-bottom: 0.5px solid var(--border-gold);
+  backdrop-filter: blur(12px);
+  background: rgba(8,8,8,0.7);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 500; letter-spacing: 0.15em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+.nav-links { display: flex; gap: 2.5rem; }
+.nav-links a {
+  font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-muted); text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -3px; left: 0;
+  width: 0%; height: 0.5px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 0.7rem 1.8rem;
+  border: 0.5px solid var(--gold);
+  color: var(--gold-light);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+  font-family: 'Josefin Sans', sans-serif;
+}
+.nav-cta:hover { background: var(--gold); color: var(--black); }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 8rem 4rem 5rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Arch frame */
+.arch-frame {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, 75vw);
+  height: min(620px, 95vw);
+  border: 0.5px solid var(--border-gold);
+  border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.arch-frame::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 0.5px solid var(--border-gold);
+  border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+  opacity: 0.7;
+}
+
+/* Corner ornaments */
+.hero-corner {
+  position: absolute;
+  width: 90px; height: 90px;
+  opacity: 0.4;
+}
+.hero-corner svg { width: 100%; height: 100%; }
+.hero-corner.tl { top: 6rem; left: 3rem; }
+.hero-corner.tr { top: 6rem; right: 3rem; transform: scaleX(-1); }
+.hero-corner.bl { bottom: 3rem; left: 3rem; transform: scaleY(-1); }
+.hero-corner.br { bottom: 3rem; right: 3rem; transform: scale(-1); }
+
+.hero-content { position: relative; z-index: 2; max-width: 700px; }
+
+.hero-eyebrow {
+  font-size: 0.75rem; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.8rem;
+  display: flex; align-items: center; justify-content: center; gap: 1.2rem;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; display: block;
+  width: 50px; height: 0.5px; background: var(--gold); opacity: 0.6;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  font-weight: 400; line-height: 1.0;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+  margin-bottom: 0.2rem;
+}
+
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 400; font-style: italic;
+  color: var(--text-muted);
+  margin: 1.2rem 0 2.8rem;
+  letter-spacing: 0.06em;
+}
+
+.hero-btns { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase;
+  padding: 1rem 2.6rem;
+  background: var(--gold);
+  color: var(--black);
+  border: none; cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  text-decoration: none; display: inline-block;
+  font-weight: 400;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+.btn-ghost {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase;
+  padding: 1rem 2.6rem;
+  background: transparent;
+  color: var(--gold-light);
+  border: 0.5px solid var(--border-gold);
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+  text-decoration: none; display: inline-block;
+  font-weight: 400;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ─── DECO DIVIDER ─── */
+.deco-divider {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.2rem; padding: 3rem 0;
+  position: relative; z-index: 1;
+}
+.deco-divider span {
+  font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--gold); opacity: 0.9;
+}
+.deco-line {
+  flex: 1; max-width: 140px; height: 0.5px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  position: relative; overflow: hidden;
+}
+.deco-line::after {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(to right, transparent, rgba(201,168,76,0.7), transparent);
+  animation: lineSweep 3.5s ease-in-out infinite;
+}
+@keyframes lineSweep {
+  0%   { left: -60%; }
+  100% { left: 160%; }
+}
+.deco-diamond {
+  width: 7px; height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ─── SERVICES ─── */
+.services {
+  position: relative; z-index: 1;
+  padding: 4rem 4rem 6rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-tag {
+  font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem; display: block;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400; letter-spacing: 0.06em;
+  color: var(--cream);
+}
+.section-title em { font-style: italic; color: var(--gold-light); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5px;
+}
+.service-card {
+  background: var(--charcoal);
+  padding: 2.8rem 2rem;
+  border: 0.5px solid var(--border-gold);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s;
+  cursor: default;
+}
+.service-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.service-card:hover { background: #1f1d1a; }
+.service-card:hover::before { opacity: 1; }
+.service-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(105deg, transparent 30%, rgba(201,168,76,0.07) 50%, transparent 70%);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+.service-card:hover::after { left: 140%; }
+
+.service-number {
+  font-size: 0.68rem; letter-spacing: 0.3em;
+  color: var(--gold); opacity: 0.7; margin-bottom: 1.2rem;
+}
+.service-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 400;
+  color: var(--cream); margin-bottom: 0.7rem;
+}
+.service-desc {
+  font-size: 0.88rem; letter-spacing: 0.04em; line-height: 1.8;
+  color: var(--text-muted); margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+.service-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-weight: 400; font-style: italic;
+  color: var(--gold-light);
+}
+
+/* ─── ABOUT STRIP ─── */
+.about-strip {
+  position: relative; z-index: 1;
+  background: var(--charcoal);
+  border-top: 0.5px solid var(--border-gold);
+  border-bottom: 0.5px solid var(--border-gold);
+  padding: 5rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.about-left { }
+.about-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  font-weight: 400; font-style: italic;
+  line-height: 1.5;
+  color: var(--cream);
+  margin-bottom: 2rem;
+  padding-left: 1.5rem;
+  border-left: 1.5px solid var(--gold);
+}
+.about-sig {
+  font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold);
+}
+.about-right { display: flex; flex-direction: column; justify-content: center; gap: 2rem; }
+.about-stat { }
+.about-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem; font-weight: 300; color: var(--gold-light);
+  display: inline-block;
+  transition: color 0.4s;
+}
+.about-stat-num.flash { color: var(--gold-pale); }
+.about-stat-label {
+  font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ─── BOOKING ─── */
+.booking-section {
+  position: relative; z-index: 1;
+  padding: 6rem 4rem;
+  max-width: 860px; margin: 0 auto;
+  scroll-margin-top: 80px;
+}
+.booking-frame {
+  border: 0.5px solid var(--border-gold);
+  padding: 4rem 4.5rem;
+  position: relative;
+  background: rgba(28,26,24,0.6);
+  transition: box-shadow 0.5s ease;
+}
+.booking-frame:hover {
+  box-shadow: 0 0 60px rgba(201,168,76,0.07), inset 0 0 40px rgba(201,168,76,0.03);
+}
+/* corner brackets */
+.booking-frame::before, .booking-frame::after {
+  content: '';
+  position: absolute;
+  width: 30px; height: 30px;
+  border-color: var(--gold);
+  border-style: solid;
+}
+.booking-frame::before {
+  top: -1px; left: -1px;
+  border-width: 1.5px 0 0 1.5px;
+}
+.booking-frame::after {
+  bottom: -1px; right: -1px;
+  border-width: 0 1.5px 1.5px 0;
+}
+.booking-header { text-align: center; margin-bottom: 3rem; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group.full { grid-column: 1 / -1; }
+
+label {
+  font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); opacity: 0.9;
+}
+input, textarea {
+  background: rgba(0,0,0,0.4);
+  border: 0.5px solid rgba(201,168,76,0.25);
+  color: var(--cream);
+  padding: 0.85rem 1rem;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.92rem; letter-spacing: 0.04em;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 0.3s;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+}
+select {
+  background: rgba(0,0,0,0.4);
+  border: 0.5px solid rgba(201,168,76,0.25);
+  color: var(--text-muted);
+  padding: 0.85rem 1rem;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.92rem; letter-spacing: 0.04em;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 0.3s;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+}
+select option {
+  background: #1a1815;
+  color: var(--text-muted);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+input::placeholder, textarea::placeholder { color: rgba(194,180,154,0.35); }
+textarea { resize: vertical; min-height: 90px; }
+
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field { color: transparent; }
+input[type="date"]:focus::-webkit-datetime-edit-text,
+input[type="date"]:focus::-webkit-datetime-edit-month-field,
+input[type="date"]:focus::-webkit-datetime-edit-day-field,
+input[type="date"]:focus::-webkit-datetime-edit-year-field { color: var(--cream); }
+
+.services-checkboxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+.checkbox-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  cursor: pointer;
+}
+.checkbox-item input[type="checkbox"] {
+  width: 16px; height: 16px; padding: 0;
+  flex-shrink: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.checkbox-item span {
+  font-size: 0.88rem; letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.form-submit { text-align: center; margin-top: 2.5rem; }
+.btn-submit {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase;
+  padding: 1.1rem 3.5rem;
+  background: var(--gold);
+  color: var(--black);
+  border: none; cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  font-weight: 400;
+}
+.btn-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+.btn-submit:active { transform: translateY(0); }
+
+.form-note {
+  font-size: 0.72rem; letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-top: 1rem; display: block;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  position: relative; z-index: 1;
+  border-top: 0.5px solid var(--border-gold);
+  padding: 3rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1.5rem;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 500; letter-spacing: 0.15em;
+  color: var(--gold-light);
+}
+.footer-links { display: flex; gap: 2rem; }
+.footer-links a {
+  font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--text-muted); text-decoration: none; transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-copy {
+  font-size: 0.72rem; letter-spacing: 0.1em;
+  color: var(--text-muted); opacity: 0.65;
+}
+
+/* ─── SUCCESS STATE ─── */
+.booking-success { display: none; text-align: center; padding: 3rem 0; }
+.success-icon {
+  width: 60px; height: 60px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 2rem;
+  font-size: 1.4rem; color: var(--gold);
+}
+.success-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 400;
+  color: var(--cream); margin-bottom: 0.8rem;
+}
+.success-msg {
+  font-size: 0.92rem; letter-spacing: 0.06em;
+  color: var(--text-muted); line-height: 2;
+}
+
+/* ─── SCROLL PROGRESS BAR ─── */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; z-index: 200;
+  height: 2px; width: 0%;
+  background: linear-gradient(to right, var(--gold), var(--gold-light), var(--gold));
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* ─── CUSTOM CURSOR ─── */
+* { cursor: none !important; }
+#cursor-dot {
+  position: fixed; z-index: 9999; pointer-events: none;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  transform: translate(-50%,-50%) rotate(45deg);
+  transition: transform 0.15s ease, background 0.2s;
+}
+#cursor-ring {
+  position: fixed; z-index: 9998; pointer-events: none;
+  width: 28px; height: 28px;
+  border: 1px solid rgba(201,168,76,0.5);
+  transform: translate(-50%,-50%) rotate(45deg);
+  transition: transform 0.35s ease, width 0.25s ease, height 0.25s ease, opacity 0.25s;
+}
+body:has(a:hover) #cursor-ring,
+body:has(button:hover) #cursor-ring { width: 42px; height: 42px; opacity: 0.8; }
+
+/* ─── HERO AMBIENT GLOW ─── */
+.hero-glow {
+  position: absolute; z-index: 0; pointer-events: none;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 520px; height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(201,168,76,0.07) 0%, transparent 68%);
+  animation: glowPulse 5s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%, 100% { transform: translate(-50%,-50%) scale(1);   opacity: 0.8; }
+  50%       { transform: translate(-50%,-50%) scale(1.18); opacity: 1;   }
+}
+
+/* ─── HERO ROTATING RING ─── */
+.hero-ring {
+  position: absolute; z-index: 0; pointer-events: none;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  border: 0.5px solid rgba(201,168,76,0.08);
+  animation: ringRotate 30s linear infinite;
+}
+.hero-ring::before {
+  content: '';
+  position: absolute;
+  top: -3px; left: 50%;
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+@keyframes ringRotate {
+  from { transform: translate(-50%,-50%) rotate(0deg); }
+  to   { transform: translate(-50%,-50%) rotate(360deg); }
+}
+
+/* ─── HERO TITLE SHIMMER ─── */
+@keyframes textShimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.hero-title em {
+  background: linear-gradient(90deg, var(--gold) 20%, var(--gold-pale) 50%, var(--gold) 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textShimmer 4s linear infinite;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow { animation: fadeUp 0.9s ease both; }
+.hero-title   { animation: fadeUp 0.9s 0.15s ease both; }
+.hero-subtitle{ animation: fadeUp 0.9s 0.28s ease both; }
+.hero-btns    { animation: fadeUp 0.9s 0.4s ease both; }
+.arch-frame   { animation: fadeUp 1.2s 0.05s ease both; }
+
+/* scroll reveal */
+.reveal {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  nav { padding: 1.2rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 6rem 2rem 4rem; }
+  .services { padding: 3rem 1.5rem; }
+  .about-strip { grid-template-columns: 1fr; gap: 3rem; padding: 3rem 2rem; }
+  .booking-section { padding: 4rem 1.5rem; }
+  .booking-frame { padding: 2.5rem 1.8rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .services-checkboxes { grid-template-columns: 1fr; }
+  footer { flex-direction: column; align-items: center; text-align: center; padding: 2rem 1.5rem; }
+}

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shafaq — Luxury Salon</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Josefin+Sans:wght@100;200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-logo">Shafaq</div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#about">Studio</a>
+    <a href="#booking">Book</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-ring"></div>
+  <canvas id="particles" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.5;"></canvas>
+  <div class="arch-frame"></div>
+
+  <!-- corner ornaments -->
+  <div class="hero-corner tl">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 10 L10 50 Q10 70 30 70 L70 70" stroke="#C9A84C" stroke-width="0.8"/>
+      <path d="M20 10 L20 45 Q20 60 35 60 L70 60" stroke="#C9A84C" stroke-width="0.4" opacity="0.5"/>
+      <rect x="7" y="7" width="8" height="8" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+      <circle cx="10" cy="70" r="2.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="70" cy="70" r="1.5" fill="#C9A84C" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="hero-corner tr">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 10 L10 50 Q10 70 30 70 L70 70" stroke="#C9A84C" stroke-width="0.8"/>
+      <path d="M20 10 L20 45 Q20 60 35 60 L70 60" stroke="#C9A84C" stroke-width="0.4" opacity="0.5"/>
+      <rect x="7" y="7" width="8" height="8" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+      <circle cx="10" cy="70" r="2.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="70" cy="70" r="1.5" fill="#C9A84C" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="hero-corner bl">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 10 L10 50 Q10 70 30 70 L70 70" stroke="#C9A84C" stroke-width="0.8"/>
+      <path d="M20 10 L20 45 Q20 60 35 60 L70 60" stroke="#C9A84C" stroke-width="0.4" opacity="0.5"/>
+      <rect x="7" y="7" width="8" height="8" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+      <circle cx="10" cy="70" r="2.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="70" cy="70" r="1.5" fill="#C9A84C" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="hero-corner br">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 10 L10 50 Q10 70 30 70 L70 70" stroke="#C9A84C" stroke-width="0.8"/>
+      <path d="M20 10 L20 45 Q20 60 35 60 L70 60" stroke="#C9A84C" stroke-width="0.4" opacity="0.5"/>
+      <rect x="7" y="7" width="8" height="8" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+      <circle cx="10" cy="70" r="2.5" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="70" cy="70" r="1.5" fill="#C9A84C" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Est. 2018 &nbsp;·&nbsp; Luxury Salon</p>
+    <h1 class="hero-title">The Art of<br><em>Flawless</em><br>Beauty</h1>
+    <p class="hero-subtitle">Where refinement meets ritual — <br>tailored exclusively for you</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#booking">Reserve Your Appointment</a>
+      <a class="btn-ghost" href="#services">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DECO DIVIDER ─── -->
+<div class="deco-divider">
+  <div class="deco-line"></div>
+  <div class="deco-diamond"></div>
+  <span>Our Signature Services</span>
+  <div class="deco-diamond"></div>
+  <div class="deco-line"></div>
+</div>
+
+<!-- ─── SERVICES ─── -->
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <span class="section-tag">Curated Experiences</span>
+    <h2 class="section-title">Services of <em>Distinction</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <p class="service-number">01</p>
+      <h3 class="service-name">Hair Sculpture</h3>
+      <p class="service-desc">Precision cuts crafted to your bone structure, lifestyle, and vision. Every strand intentional.</p>
+      <p class="service-price">From Rs. 12000</p>
+    </div>
+    <div class="service-card reveal">
+      <p class="service-number">02</p>
+      <h3 class="service-name">Colour Artistry</h3>
+      <p class="service-desc">Balayage, highlights, and full colour transformations using only the finest European formulas.</p>
+      <p class="service-price">From Rs. 18000</p>
+    </div>
+    <div class="service-card reveal">
+      <p class="service-number">03</p>
+      <h3 class="service-name">Bridal Elegance</h3>
+      <p class="service-desc">Complete bridal packages including trial, day-of styling, and makeup for your most radiant moment.</p>
+      <p class="service-price">From Rs. 35000</p>
+    </div>
+    <div class="service-card reveal">
+      <p class="service-number">04</p>
+      <h3 class="service-name">Luxury Treatments</h3>
+      <p class="service-desc">Deep conditioning, keratin rituals, and scalp therapies designed to restore, revive, and elevate.</p>
+      <p class="service-price">From Rs. 9500</p>
+    </div>
+    <div class="service-card reveal">
+      <p class="service-number">05</p>
+      <h3 class="service-name">Nail Atelier</h3>
+      <p class="service-desc">Gel, acrylic, and hand-painted nail art. Manicure and pedicure rituals in true Art Deco opulence.</p>
+      <p class="service-price">From Rs. 6500</p>
+    </div>
+    <div class="service-card reveal">
+      <p class="service-number">06</p>
+      <h3 class="service-name">Brow & Lash</h3>
+      <p class="service-desc">Architectural brow shaping, tinting, and lash extensions that frame and define your natural beauty.</p>
+      <p class="service-price">From Rs. 5500</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT STRIP ─── -->
+<section class="about-strip" id="about">
+  <div class="about-left reveal">
+    <blockquote class="about-quote">
+      "Beauty is not a luxury. It is the quiet ritual of honouring yourself — every single day."
+    </blockquote>
+    <p class="about-sig">— Khadeeja Khan, Founder & Creative Director</p>
+  </div>
+  <div class="about-right reveal">
+    <div class="about-stat">
+      <span class="about-stat-num">1,200+</span>
+      <span class="about-stat-label"> Clients served since opening</span>
+    </div>
+    <div class="about-stat">
+      <span class="about-stat-num">8</span>
+      <span class="about-stat-label"> Expert artisans on our team</span>
+    </div>
+    <div class="about-stat">
+      <span class="about-stat-num">100%</span>
+      <span class="about-stat-label"> Premium Imported products only</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DECO DIVIDER ─── -->
+<div class="deco-divider">
+  <div class="deco-line"></div>
+  <div class="deco-diamond"></div>
+  <span>Reserve Your Visit</span>
+  <div class="deco-diamond"></div>
+  <div class="deco-line"></div>
+</div>
+
+<!-- ─── BOOKING ─── -->
+<section class="booking-section" id="booking">
+  <div class="booking-frame reveal">
+    <div class="booking-header">
+      <span class="section-tag">Your Appointment</span>
+      <h2 class="section-title" style="font-size: clamp(1.8rem, 3.5vw, 2.6rem);">Book a <em>Private Session</em></h2>
+      <p style="font-size:0.82rem; letter-spacing:0.1em; color:var(--text-muted); margin-top:0.8rem;">We'll confirm your booking within 2 hours</p>
+    </div>
+
+    <form id="bookingForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" name="fname" required />
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" name="lname" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="date">Preferred Date</label>
+          <input type="date" id="date" name="date" required />
+        </div>
+        <div class="form-group">
+          <label for="time">Preferred Time</label>
+          <select id="time" name="time" required>
+            <option value="" disabled selected>Select a time</option>
+            <option>9:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>1:00 PM</option>
+            <option>2:00 PM</option>
+            <option>3:00 PM</option>
+            <option>4:00 PM</option>
+            <option>5:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group full" style="margin-bottom:1.5rem;">
+        <label>Services Requested</label>
+        <div class="services-checkboxes" style="margin-top:0.8rem;">
+          <label class="checkbox-item">
+            <input type="checkbox" name="services" value="hair" />
+            <span>Hair Sculpture</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="services" value="colour" />
+            <span>Colour Artistry</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="services" value="bridal" />
+            <span>Bridal Elegance</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="services" value="treatment" />
+            <span>Luxury Treatments</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="services" value="nails" />
+            <span>Nail Atelier</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="services" value="brow" />
+            <span>Brow & Lash</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group full" style="margin-bottom:1.5rem;">
+        <label for="stylist">Preferred Stylist</label>
+        <select id="stylist" name="stylist">
+          <option value="" disabled selected>No preference / Surprise me</option>
+          <option>Khadeeja Khan — Creative Director</option>
+          <option>Ayesha Sajjad — Colour Specialist</option>
+          <option>Nina Williams — Bridal Expert</option>
+          <option>Saania Manzoor Khan — Nail Artisan</option>
+        </select>
+      </div>
+
+      <div class="form-group full">
+        <label for="notes">Additional Notes</label>
+        <textarea id="notes" name="notes" placeholder="Tell us about your vision, any allergies, or special requests…"></textarea>
+      </div>
+
+      <div class="form-submit">
+        <button type="submit" class="btn-submit">Request Appointment</button>
+        <span class="form-note">By booking you agree to our 24-hour cancellation policy</span>
+      </div>
+    </form>
+
+    <div class="booking-success" id="bookingSuccess">
+      <div class="success-icon">✦</div>
+      <h3 class="success-title">You're on our list</h3>
+      <p class="success-msg">Thank you for choosing Shafaq.<br>We'll reach out within 2 hours to confirm your appointment.<br>We look forward to welcoming you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer id="contact">
+  <div class="footer-logo">Shafaq</div>
+  <div class="footer-copy">
+    Block A, Commercial Market, Opposite Society Office, Canal City Rail Town, Lahore
+  </div>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">Pinterest</a>
+    <a href="#">Privacy</a>
+  </div>
+  <p class="footer-copy">© 2025 Shafaq. All rights reserved.</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
